@@ -12,7 +12,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 npm install
 npm run dev        # Vite dev server on :5173
 npm run build      # tsc -b && vite build → dist/
-npm test           # node --test tools/ (prerender + SEO unit tests)
+npm test           # node --test tools/ (prerender + SEO unit tests; the dist/ smoke test skips until you build)
+npm run lint       # ESLint (eslint.config.js)
+npm run format     # Prettier write; format:check is the CI gate
+npm run typecheck  # tsc -b
 npm run prerender  # SSG-lite: rewrites dist/ with per-route HTML (needs VITE_TMDB_API_KEY)
 npm run preview    # serve the built dist/
 ```
@@ -42,11 +45,19 @@ API keys: create `.env.local` with `VITE_TMDB_API_KEY=…` and `VITE_OMDB_API_KE
 
 ## Deployment
 
+`.github/workflows/ci.yml`: on every PR and push to `dev` → lint, format:check, build, test. Keep all four green.
+
 `.github/workflows/deploy.yml`: on push to `main`, daily cron (04:23 UTC), or manual dispatch → `npm ci && npm test && npm run build && npm run prerender` → deploy `dist/` to GitHub Pages. TMDB fetch failures fall back to a cached snapshot (`actions/cache`).
+
+Releases: `.github/workflows/create-release.yml` runs release-please in manifest mode (`release-please-config.json` + `.release-please-manifest.json`, release-type `node`). It bumps package.json, package-lock.json and CITATION.cff (via the `x-release-please-*` markers). Never add `release-type` to the workflow inputs — it makes the action ignore the config file. Keep `include-component-in-tag: false` so tags stay `vX.Y.Z`.
+
+Dependabot (`.github/dependabot.yml`) targets `dev`; vite + tailwind move in one group so lightningcss stays deduped.
+
+Docker (`Dockerfile`, `docker-compose.yml`, `nginx.conf`) is a self-hosting alternative: multi-stage build, no prerender.
 
 ## Conventions
 
 - Functions/hooks camelCase, components/classes PascalCase, CSS via Tailwind utilities + `--clay-*`/`--accent` theme tokens in `src/styles/app.css` (3 presets × light/dark).
-- Formatter: `npx prettier --write`. TS `strict: false` (tighten incrementally). Path alias `@/*` → `src/*`.
+- Formatter: `npm run format` (Prettier pinned in devDependencies; `.prettierignore` skips CHANGELOG.md, index.html, public/). TS `strict: false` (tighten incrementally). ESLint: the react-hooks v7 React Compiler rules are warnings, not errors — tighten incrementally too; do not "fix" them without tests. Path alias `@/*` → `src/*`.
 - Default region `DE`, updated at runtime via IPinfo geolocation; provider hub pages pin `region: "US"` for stable content.
 - Git commits: no Co-Authored-By trailers.
