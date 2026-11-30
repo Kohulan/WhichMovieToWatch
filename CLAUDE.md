@@ -53,6 +53,8 @@ Releases: `.github/workflows/create-release.yml` runs release-please in manifest
 
 Dependabot (`.github/dependabot.yml`) targets `dev`; vite + tailwind move in one group so lightningcss stays deduped.
 
+`package.json` `overrides` pins workbox-build's `glob` to 14.0.6 (with minimatch 11.0.9) to clear GHSA-g3hv-75wg-m249 in build-time tooling. Remove it once workbox-build depends on glob >= 14 itself. After any change there, diff the `sw.js` precache list (URLs + revisions) against a build without it.
+
 Docker (`Dockerfile`, `docker-compose.yml`, `nginx.conf`) is a self-hosting alternative: multi-stage build, no prerender.
 
 ## Conventions
