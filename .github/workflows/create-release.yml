@@ -15,7 +15,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Run Release Please
-        uses: google-github-actions/release-please-action@v4
+        uses: googleapis/release-please-action@v4
         with:
-          release-type: simple
+          # Settings live in release-please-config.json + .release-please-manifest.json.
+          # Do not add release-type here: it makes the action ignore the config file.
           token: ${{ secrets.GH_PAGES_TOKEN }}
