@@ -370,7 +370,6 @@ export function AppShell() {
           </PageErrorBoundary>
         </motion.main>
       </AnimatePresence>
-
     </div>
   );
 }

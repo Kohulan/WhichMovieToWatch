@@ -175,7 +175,10 @@ export function useDinnerTime(
           const candidateIds = shuffled.map((c) => c.id);
 
           // Fetch details in parallel — return first family-friendly match
-          const found = await findFamilyFriendlyMovie(candidateIds, fetchSignal);
+          const found = await findFamilyFriendlyMovie(
+            candidateIds,
+            fetchSignal,
+          );
           if (found) {
             trackShown(found.id);
             setMovie(found);

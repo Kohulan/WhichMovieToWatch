@@ -167,7 +167,10 @@ export function MetalDropdown({
   return (
     <div className={`relative ${className}`} ref={containerRef}>
       {label && (
-        <label htmlFor={id} className="block mb-1.5 font-body text-sm text-clay-text">
+        <label
+          htmlFor={id}
+          className="block mb-1.5 font-body text-sm text-clay-text"
+        >
           {label}
         </label>
       )}

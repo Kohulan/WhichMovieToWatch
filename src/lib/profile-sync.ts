@@ -3,7 +3,7 @@
 
 import { usePreferencesStore } from "@/stores/preferencesStore";
 import { useMovieHistoryStore } from "@/stores/movieHistoryStore";
-import { useThemeStore } from "@/stores/themeStore";
+import { useThemeStore, type ColorPreset } from "@/stores/themeStore";
 import { useRegionStore } from "@/stores/regionStore";
 
 export interface ExportedProfile {
@@ -87,12 +87,18 @@ export function downloadProfileBackup(): void {
 }
 
 /** Validate and import JSON profile data into stores */
-export function importProfileData(jsonString: string): { success: boolean; error?: string } {
+export function importProfileData(jsonString: string): {
+  success: boolean;
+  error?: string;
+} {
   try {
     const data = JSON.parse(jsonString) as Partial<ExportedProfile>;
 
     if (!data || typeof data !== "object") {
-      return { success: false, error: "Invalid backup format: Not a JSON object" };
+      return {
+        success: false,
+        error: "Invalid backup format: Not a JSON object",
+      };
     }
 
     if (data.preferences) {
@@ -109,13 +115,17 @@ export function importProfileData(jsonString: string): { success: boolean; error
       if (data.preferences.hasCompletedOnboarding) {
         prefs.completeOnboarding();
       }
-      if (data.preferences.tasteProfile && typeof data.preferences.tasteProfile === "object") {
+      if (
+        data.preferences.tasteProfile &&
+        typeof data.preferences.tasteProfile === "object"
+      ) {
         usePreferencesStore.setState({
           tasteProfile: {
             genres: data.preferences.tasteProfile.genres || {},
             decades: data.preferences.tasteProfile.decades || {},
             directors: data.preferences.tasteProfile.directors || {},
-            lastUpdated: data.preferences.tasteProfile.lastUpdated || Date.now(),
+            lastUpdated:
+              data.preferences.tasteProfile.lastUpdated || Date.now(),
           },
         });
       }
@@ -123,12 +133,24 @@ export function importProfileData(jsonString: string): { success: boolean; error
 
     if (data.history) {
       useMovieHistoryStore.setState({
-        shownMovies: Array.isArray(data.history.shownMovies) ? data.history.shownMovies : [],
-        watchedMovies: Array.isArray(data.history.watchedMovies) ? data.history.watchedMovies : [],
-        lovedMovies: Array.isArray(data.history.lovedMovies) ? data.history.lovedMovies : [],
-        notInterestedMovies: Array.isArray(data.history.notInterestedMovies) ? data.history.notInterestedMovies : [],
-        dinnerTimeLikes: Array.isArray(data.history.dinnerTimeLikes) ? data.history.dinnerTimeLikes : [],
-        dinnerTimeDislikes: Array.isArray(data.history.dinnerTimeDislikes) ? data.history.dinnerTimeDislikes : [],
+        shownMovies: Array.isArray(data.history.shownMovies)
+          ? data.history.shownMovies
+          : [],
+        watchedMovies: Array.isArray(data.history.watchedMovies)
+          ? data.history.watchedMovies
+          : [],
+        lovedMovies: Array.isArray(data.history.lovedMovies)
+          ? data.history.lovedMovies
+          : [],
+        notInterestedMovies: Array.isArray(data.history.notInterestedMovies)
+          ? data.history.notInterestedMovies
+          : [],
+        dinnerTimeLikes: Array.isArray(data.history.dinnerTimeLikes)
+          ? data.history.dinnerTimeLikes
+          : [],
+        dinnerTimeDislikes: Array.isArray(data.history.dinnerTimeDislikes)
+          ? data.history.dinnerTimeDislikes
+          : [],
       });
     }
 
@@ -137,7 +159,7 @@ export function importProfileData(jsonString: string): { success: boolean; error
         useThemeStore.getState().setMode(data.theme.mode);
       }
       if (data.theme.preset) {
-        useThemeStore.getState().setPreset(data.theme.preset as any);
+        useThemeStore.getState().setPreset(data.theme.preset as ColorPreset);
       }
     }
 
@@ -149,7 +171,8 @@ export function importProfileData(jsonString: string): { success: boolean; error
   } catch (err) {
     return {
       success: false,
-      error: err instanceof Error ? err.message : "Failed to parse profile JSON",
+      error:
+        err instanceof Error ? err.message : "Failed to parse profile JSON",
     };
   }
 }

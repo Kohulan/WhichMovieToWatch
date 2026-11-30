@@ -38,7 +38,10 @@ export function MoodFilterBar({ onFilterChange }: MoodFilterBarProps) {
         </div>
         {RUNTIME_OPTIONS.map((opt) => {
           const isSelected =
-            (opt.max === null && opt.min === null && !filters.maxRuntime && !filters.minRuntime) ||
+            (opt.max === null &&
+              opt.min === null &&
+              !filters.maxRuntime &&
+              !filters.minRuntime) ||
             (opt.max === filters.maxRuntime && opt.min === filters.minRuntime);
 
           return (

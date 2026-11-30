@@ -94,7 +94,8 @@ export default function BrowsePage() {
   const activeFilterCount = useMemo(() => {
     let count = filters.genres.length;
     if (filters.ratingRange[0] !== 0 || filters.ratingRange[1] !== 10) count++;
-    if (filters.runtimeRange[0] !== 0 || filters.runtimeRange[1] !== 300) count++;
+    if (filters.runtimeRange[0] !== 0 || filters.runtimeRange[1] !== 300)
+      count++;
     if (filters.language) count++;
     return count;
   }, [filters]);
@@ -175,8 +176,14 @@ export default function BrowsePage() {
 
                   {totalResults > 0 && (
                     <div className="hidden sm:inline-flex items-center gap-1.5 px-3 h-10 rounded-2xl bg-black/[0.03] dark:bg-white/[0.04] text-clay-text-muted text-xs font-medium tabular-nums flex-shrink-0">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true" />
-                      <span>{totalResults.toLocaleString()} {totalResults === 1 ? "movie" : "movies"}</span>
+                      <span
+                        className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"
+                        aria-hidden="true"
+                      />
+                      <span>
+                        {totalResults.toLocaleString()}{" "}
+                        {totalResults === 1 ? "movie" : "movies"}
+                      </span>
                     </div>
                   )}
 
@@ -241,7 +248,10 @@ export default function BrowsePage() {
                         }
                       `}
                     >
-                      <SlidersHorizontal className="w-4 h-4" aria-hidden="true" />
+                      <SlidersHorizontal
+                        className="w-4 h-4"
+                        aria-hidden="true"
+                      />
                       {filtersActive && (
                         <span className="text-xs font-bold px-1 py-0.2 rounded-full bg-white/25 tabular-nums">
                           {activeFilterCount}
@@ -265,7 +275,9 @@ export default function BrowsePage() {
                     type="button"
                     onClick={() => {
                       triggerHaptics("light");
-                      setFilters({ genres: filters.genres.filter((id) => id !== gId) });
+                      setFilters({
+                        genres: filters.genres.filter((id) => id !== gId),
+                      });
                     }}
                     className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-accent/15 text-accent border border-accent/30 hover:bg-accent/25 transition-colors cursor-pointer"
                   >
@@ -273,7 +285,8 @@ export default function BrowsePage() {
                     <X className="w-3 h-3" />
                   </button>
                 ))}
-                {(filters.ratingRange[0] !== 0 || filters.ratingRange[1] !== 10) && (
+                {(filters.ratingRange[0] !== 0 ||
+                  filters.ratingRange[1] !== 10) && (
                   <button
                     type="button"
                     onClick={() => {
@@ -282,11 +295,14 @@ export default function BrowsePage() {
                     }}
                     className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-accent/15 text-accent border border-accent/30 hover:bg-accent/25 transition-colors cursor-pointer"
                   >
-                    <span>★ {filters.ratingRange[0]}–{filters.ratingRange[1]}</span>
+                    <span>
+                      ★ {filters.ratingRange[0]}–{filters.ratingRange[1]}
+                    </span>
                     <X className="w-3 h-3" />
                   </button>
                 )}
-                {(filters.runtimeRange[0] !== 0 || filters.runtimeRange[1] !== 300) && (
+                {(filters.runtimeRange[0] !== 0 ||
+                  filters.runtimeRange[1] !== 300) && (
                   <button
                     type="button"
                     onClick={() => {
@@ -295,7 +311,9 @@ export default function BrowsePage() {
                     }}
                     className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-accent/15 text-accent border border-accent/30 hover:bg-accent/25 transition-colors cursor-pointer"
                   >
-                    <span>{filters.runtimeRange[0]}–{filters.runtimeRange[1]}m</span>
+                    <span>
+                      {filters.runtimeRange[0]}–{filters.runtimeRange[1]}m
+                    </span>
                     <X className="w-3 h-3" />
                   </button>
                 )}

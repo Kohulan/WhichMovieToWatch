@@ -1,0 +1,10 @@
+# Generated or vendored files
+dist/
+dev-dist/
+coverage/
+package-lock.json
+CHANGELOG.md
+
+# Hand-tuned static HTML served as-is (boot script, SPA fallback, offline page)
+index.html
+public/

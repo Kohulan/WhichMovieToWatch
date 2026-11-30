@@ -94,7 +94,7 @@ export function MetalSlider({
   /* Keyboard navigation */
   const handleKeyDown = useCallback(
     (e: React.KeyboardEvent) => {
-      let newValue = value;
+      let newValue: number;
       switch (e.key) {
         case "ArrowRight":
         case "ArrowUp":
