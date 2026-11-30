@@ -1,0 +1,24 @@
+# Rebuilt inside the image
+node_modules
+dist
+dev-dist
+coverage
+*.tsbuildinfo
+
+# Secrets: pass API keys as build args, never in the build context
+.env
+.env.*
+!.env.example
+
+# Not needed to build the site
+.git
+.github
+*.log
+.planning
+PRDs
+docs
+graphify-out
+.agents
+.claude
+.codex
+.impeccable
