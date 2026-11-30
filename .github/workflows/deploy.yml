@@ -41,7 +41,7 @@ jobs:
           VITE_OMDB_API_KEY: ${{ secrets.OMDB_API_KEY }}
 
       # Rolling TMDB snapshot so a TMDB outage never breaks the scheduled deploy
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: tools/.tmdb-snapshot.json
           key: tmdb-snapshot-${{ github.run_id }}
