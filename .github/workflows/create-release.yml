@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Run Release Please
-        uses: googleapis/release-please-action@v4
+        uses: googleapis/release-please-action@v5
         with:
           # Settings live in release-please-config.json + .release-please-manifest.json.
           # Do not add release-type here: it makes the action ignore the config file.

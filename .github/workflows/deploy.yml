@@ -22,9 +22,9 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment-retry.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: actions/setup-node@v4
         with:
@@ -41,7 +41,7 @@ jobs:
           VITE_OMDB_API_KEY: ${{ secrets.OMDB_API_KEY }}
 
       # Rolling TMDB snapshot so a TMDB outage never breaks the scheduled deploy
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: tools/.tmdb-snapshot.json
           key: tmdb-snapshot-${{ github.run_id }}
@@ -53,11 +53,22 @@ jobs:
         env:
           VITE_TMDB_API_KEY: ${{ secrets.API_KEY }}
 
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6
 
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
 
+      # deploy-pages sometimes finds 0 artifacts right after the upload
+      # (upstream actions/deploy-pages#458). Retry once in the same job:
+      # a whole-job re-run would upload a second artifact and fail anyway.
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+
+      - if: steps.deployment.outcome == 'failure'
+        run: sleep 60
+
+      - id: deployment-retry
+        if: steps.deployment.outcome == 'failure'
+        uses: actions/deploy-pages@v5
