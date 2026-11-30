@@ -1,4 +1,5 @@
-import { Coffee, Github } from "lucide-react";
+import { Coffee } from "lucide-react";
+import { Github } from "@/components/shared/BrandIcons";
 import { Link } from "react-router";
 
 /**
