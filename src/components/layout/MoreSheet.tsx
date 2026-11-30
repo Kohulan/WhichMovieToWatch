@@ -7,10 +7,10 @@ import {
   Tv,
   X,
   Coffee,
-  Github,
   Download,
   Upload,
 } from "lucide-react";
+import { Github } from "@/components/shared/BrandIcons";
 import { toast } from "sonner";
 import { useFocusTrap } from "@/hooks/useFocusTrap";
 import { useHaptics } from "@/hooks/useHaptics";

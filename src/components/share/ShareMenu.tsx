@@ -6,15 +6,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
-import {
-  Link,
-  Image,
-  Square,
-  Twitter,
-  MessageCircle,
-  X,
-  Share2,
-} from "lucide-react";
+import { Link, Image, Square, MessageCircle, X, Share2 } from "lucide-react";
+import { Twitter } from "@/components/shared/BrandIcons";
 // StoryCardGenerator (~490 lines of canvas-drawing code) is only needed when
 // the user picks "Instagram Story"/"Create Post" — loaded on demand inside
 // those handlers instead of shipping with every page that renders a

@@ -1,7 +1,8 @@
 // Free Movies — cinematic YouTube movie discovery with TMDB metadata (FREE-01 through FREE-04)
 
 import { useEffect } from "react";
-import { Youtube, SkipForward, AlertCircle } from "lucide-react";
+import { SkipForward, AlertCircle } from "lucide-react";
+import { Youtube } from "@/components/shared/BrandIcons";
 import { AnimatePresence, motion } from "motion/react";
 import { useFreeMovies } from "@/hooks/useFreeMovies";
 import { useOmdbRatings } from "@/hooks/useOmdbRatings";
