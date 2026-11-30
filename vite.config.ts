@@ -2,7 +2,7 @@ import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { VitePWA } from "vite-plugin-pwa";
-import seoContent from "./src/seo/seo-content.json";
+import seoContent from "./src/seo/seo-content.json" with { type: "json" };
 
 // Serves `virtual:seo-eager`: just the site block + the "/" route extracted
 // from src/seo/seo-content.json (which stays the single source of truth) at
@@ -122,21 +122,37 @@ export default defineConfig({
             short_name: "Discover",
             description: "Find a random personalized movie recommendation",
             url: "/discover",
-            icons: [{ src: "favicon_io/android-chrome-192x192.png", sizes: "192x192" }],
+            icons: [
+              {
+                src: "favicon_io/android-chrome-192x192.png",
+                sizes: "192x192",
+              },
+            ],
           },
           {
             name: "Dinner Time",
             short_name: "Dinner",
-            description: "Quick family-friendly movies on your streaming services",
+            description:
+              "Quick family-friendly movies on your streaming services",
             url: "/dinner-time",
-            icons: [{ src: "favicon_io/android-chrome-192x192.png", sizes: "192x192" }],
+            icons: [
+              {
+                src: "favicon_io/android-chrome-192x192.png",
+                sizes: "192x192",
+              },
+            ],
           },
           {
             name: "Trending Now",
             short_name: "Trending",
             description: "Popular movies in theaters and on streaming",
             url: "/trending",
-            icons: [{ src: "favicon_io/android-chrome-192x192.png", sizes: "192x192" }],
+            icons: [
+              {
+                src: "favicon_io/android-chrome-192x192.png",
+                sizes: "192x192",
+              },
+            ],
           },
         ],
       },

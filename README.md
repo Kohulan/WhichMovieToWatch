@@ -46,20 +46,20 @@
 
 ## ✨ Features
 
-| | Feature | Description |
-|---|---|---|
-| 🎯 | **Smart Discovery** | Taste-learning engine scores movies on genre, decade, and director preferences with progressive filter relaxation |
-| 🍽️ | **Dinner Time Mode** | Family-friendly picks — PG-13 max, no horror/thriller, choose Netflix, Disney+, or Prime Video |
-| 🔍 | **Advanced Search** | Full-text + voice search, dual-range filters for year, rating, runtime, genre, and language |
-| 📊 | **Multi-Source Ratings** | TMDB, IMDb, Rotten Tomatoes, and Metacritic scores in colour-coded badges |
-| 🌍 | **Region-Aware** | Auto-detects your country via IP geolocation; shows only locally available streaming options |
-| 🎬 | **Free Movies** | Curated 1 000+ legally free YouTube films with TMDB metadata enrichment |
-| 📈 | **Trending** | Now-playing and popular movies with 30-minute auto-refresh |
-| 🎨 | **Theme System** | Dark and light modes with warm-orange, gold, and clean-white colour presets |
-| 🧊 | **3D Hero Scenes** | GPU-detected Spline 3D scenes with gyroscope parallax and automatic 2D fallback |
-| 📲 | **PWA** | Installable on iOS and Android with offline caching, background sync, and update prompts |
-| ♿ | **Accessible** | ARIA landmarks, keyboard navigation, screen-reader announcements, reduced-motion support |
-| 🔗 | **Deep Linking & Sharing** | Shareable movie URLs via Web Share API, dynamic Open Graph meta tags |
+|     | Feature                    | Description                                                                                                       |
+| --- | -------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| 🎯  | **Smart Discovery**        | Taste-learning engine scores movies on genre, decade, and director preferences with progressive filter relaxation |
+| 🍽️  | **Dinner Time Mode**       | Family-friendly picks — PG-13 max, no horror/thriller, choose Netflix, Disney+, or Prime Video                    |
+| 🔍  | **Advanced Search**        | Full-text + voice search, dual-range filters for year, rating, runtime, genre, and language                       |
+| 📊  | **Multi-Source Ratings**   | TMDB, IMDb, Rotten Tomatoes, and Metacritic scores in colour-coded badges                                         |
+| 🌍  | **Region-Aware**           | Auto-detects your country via IP geolocation; shows only locally available streaming options                      |
+| 🎬  | **Free Movies**            | Curated 1 000+ legally free YouTube films with TMDB metadata enrichment                                           |
+| 📈  | **Trending**               | Now-playing and popular movies with 30-minute auto-refresh                                                        |
+| 🎨  | **Theme System**           | Dark and light modes with warm-orange, gold, and clean-white colour presets                                       |
+| 🧊  | **3D Hero Scenes**         | GPU-detected Spline 3D scenes with gyroscope parallax and automatic 2D fallback                                   |
+| 📲  | **PWA**                    | Installable on iOS and Android with offline caching, background sync, and update prompts                          |
+| ♿  | **Accessible**             | ARIA landmarks, keyboard navigation, screen-reader announcements, reduced-motion support                          |
+| 🔗  | **Deep Linking & Sharing** | Shareable movie URLs via Web Share API, dynamic Open Graph meta tags                                              |
 
 <details>
 <summary><strong>More feature details</strong></summary>
@@ -67,27 +67,32 @@
 <br/>
 
 ### Discovery Engine
+
 - 5-step progressive filter relaxation ensures you always get a result
 - Taste profile builds over time — records loved/skipped genres, decades, directors
 - Onboarding wizard: pick your streaming service and favourite genre in 2 steps
 
 ### Streaming Providers
+
 - Real-time watch availability from TMDB (subscription, rent, buy, free, ads)
 - Provider logos with deep-links to each service
 - Manual region override with picker
 
 ### Bento Grid Home
+
 - 12-column responsive grid with 7 interactive cells
 - Auto-cycling featured movies across cells (5-second interval)
 - Staggered scroll-reveal entrance animations
 
 ### Animations & Motion
+
 - Framer Motion layout animations and page transitions
 - Scroll-reveal and stagger containers
 - Micro-interactions on action buttons (heart pulse, checkmark draw)
 - Netflix-style dramatic splash screen
 
 ### PWA & Caching
+
 - Workbox-powered service worker via vite-plugin-pwa
 - API response caching: TMDB (24h), OMDB (7d), images (30d)
 - Offline fallback page
@@ -99,22 +104,22 @@
 
 ## 🛠 Tech Stack
 
-| Layer | Technology |
-|---|---|
-| **Framework** | React 19, React Router 7 |
-| **Language** | TypeScript 5.7 |
-| **Build** | Vite 6 |
-| **Styling** | Tailwind CSS 4, custom claymorphic design system |
-| **State** | Zustand 5 with localStorage persistence |
-| **Animation** | Motion (Framer Motion) 11 |
-| **3D** | Spline 3D with detect-gpu fallback |
-| **Storage** | IndexedDB (idb), localStorage |
-| **PWA** | vite-plugin-pwa + Workbox |
-| **Icons** | Lucide React |
+| Layer          | Technology                                          |
+| -------------- | --------------------------------------------------- |
+| **Framework**  | React 19, React Router 7                            |
+| **Language**   | TypeScript 5.7                                      |
+| **Build**      | Vite 6                                              |
+| **Styling**    | Tailwind CSS 4, custom claymorphic design system    |
+| **State**      | Zustand 5 with localStorage persistence             |
+| **Animation**  | Motion (Framer Motion) 11                           |
+| **3D**         | Spline 3D with detect-gpu fallback                  |
+| **Storage**    | IndexedDB (idb), localStorage                       |
+| **PWA**        | vite-plugin-pwa + Workbox                           |
+| **Icons**      | Lucide React                                        |
 | **Typography** | Inter, Inter Tight, JetBrains Mono (variable fonts) |
-| **APIs** | TMDB, OMDB, IPInfo.io |
-| **CI/CD** | GitHub Actions → GitHub Pages |
-| **Analytics** | Simple Analytics (GDPR-compliant, cookieless) |
+| **APIs**       | TMDB, OMDB, IPInfo.io                               |
+| **CI/CD**      | GitHub Actions → GitHub Pages                       |
+| **Analytics**  | Simple Analytics (GDPR-compliant, cookieless)       |
 
 ---
 
@@ -122,7 +127,7 @@
 
 ### Prerequisites
 
-- **Node.js** 22+
+- **Node.js** 22.13+ (version pinned in `.nvmrc`)
 - **TMDB API Key** — [get one here](https://www.themoviedb.org/documentation/api)
 - **OMDB API Key** — [register here](http://www.omdbapi.com/apikey.aspx)
 
@@ -154,6 +159,27 @@ Open [http://localhost:5173](http://localhost:5173) in your browser.
 npm run build    # outputs to dist/
 npm run preview  # preview production build locally
 ```
+
+### Quality Checks
+
+CI runs these on every pull request:
+
+```bash
+npm run lint          # ESLint
+npm run format:check  # Prettier (npm run format to fix)
+npm run build         # type-check + production build
+npm test              # prerender + SEO unit tests
+```
+
+### Self-Hosting with Docker
+
+The site deploys to GitHub Pages. To run it on your own server instead:
+
+```bash
+VITE_TMDB_API_KEY=your_key VITE_OMDB_API_KEY=your_key docker compose up --build
+```
+
+The app is then served at http://localhost:8080.
 
 ---
 
@@ -218,10 +244,12 @@ User Action → Zustand Store → TMDB/OMDB API → IndexedDB Cache → React Co
 Contributions are welcome! Please follow these steps:
 
 1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'feat: add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
+2. Create a feature branch from `dev` (`git checkout -b feature/amazing-feature dev`)
+3. Commit with [Conventional Commits](https://www.conventionalcommits.org/) (`git commit -m 'feat: add amazing feature'`); release notes are generated from them
+4. Run the [quality checks](#quality-checks)
+5. Push the branch and open a Pull Request against `dev`
+
+To report a security problem, see [SECURITY.md](SECURITY.md).
 
 ---
 
@@ -233,12 +261,12 @@ This project is licensed under the **MIT License with Commons Clause**. See [LIC
 
 ## 🙏 Acknowledgements
 
-| Service | Purpose |
-|---|---|
-| [TMDB](https://www.themoviedb.org/) | Movie metadata, streaming providers, and discover API |
-| [OMDB](http://www.omdbapi.com/) | IMDb, Rotten Tomatoes, and Metacritic ratings |
-| [IPInfo.io](https://ipinfo.io/) | IP-based geolocation |
-| [Simple Analytics](https://www.simpleanalytics.com/) | Privacy-friendly analytics |
+| Service                                              | Purpose                                               |
+| ---------------------------------------------------- | ----------------------------------------------------- |
+| [TMDB](https://www.themoviedb.org/)                  | Movie metadata, streaming providers, and discover API |
+| [OMDB](http://www.omdbapi.com/)                      | IMDb, Rotten Tomatoes, and Metacritic ratings         |
+| [IPInfo.io](https://ipinfo.io/)                      | IP-based geolocation                                  |
+| [Simple Analytics](https://www.simpleanalytics.com/) | Privacy-friendly analytics                            |
 
 > This product uses the TMDB API but is not endorsed or certified by TMDB.
 

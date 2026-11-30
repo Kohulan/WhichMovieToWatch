@@ -64,9 +64,7 @@ test("movieJsonLd includes aggregateRating, trailer, and image", () => {
         cast: [],
       },
       videos: {
-        results: [
-          { site: "YouTube", type: "Trailer", key: "YoHD9XEInc0" },
-        ],
+        results: [{ site: "YouTube", type: "Trailer", key: "YoHD9XEInc0" }],
       },
     },
     site.origin,
@@ -79,7 +77,10 @@ test("movieJsonLd includes aggregateRating, trailer, and image", () => {
   assert.equal(ld.director[0].name, "Christopher Nolan");
   assert.equal(ld.datePublished, "2010-07-15");
   assert.equal(ld.trailer["@type"], "VideoObject");
-  assert.equal(ld.trailer.contentUrl, "https://www.youtube.com/watch?v=YoHD9XEInc0");
+  assert.equal(
+    ld.trailer.contentUrl,
+    "https://www.youtube.com/watch?v=YoHD9XEInc0",
+  );
 });
 
 test("movieJsonLd omits aggregateRating when votes are zero", () => {

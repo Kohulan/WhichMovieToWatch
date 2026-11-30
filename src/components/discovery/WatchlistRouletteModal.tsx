@@ -26,7 +26,9 @@ export function WatchlistRouletteModal({
   const { trigger: triggerHaptics } = useHaptics();
 
   const [isSpinning, setIsSpinning] = useState(false);
-  const [selectedMovie, setSelectedMovie] = useState<TMDBMovieDetails | null>(null);
+  const [selectedMovie, setSelectedMovie] = useState<TMDBMovieDetails | null>(
+    null,
+  );
   const [stepName, setStepName] = useState<string>("");
 
   // Reset state on open
@@ -46,10 +48,16 @@ export function WatchlistRouletteModal({
     triggerHaptics("medium");
 
     // Pick random loved movie ID
-    const randomId = lovedMovies[Math.floor(Math.random() * lovedMovies.length)];
+    const randomId =
+      lovedMovies[Math.floor(Math.random() * lovedMovies.length)];
 
     // Play spinning steps
-    const steps = ["Shuffling favorites...", "Filtering by mood...", "Finding the winner...", "Selected!"];
+    const steps = [
+      "Shuffling favorites...",
+      "Filtering by mood...",
+      "Finding the winner...",
+      "Selected!",
+    ];
     for (let i = 0; i < steps.length; i++) {
       setStepName(steps[i]);
       triggerHaptics("light");
@@ -120,7 +128,8 @@ export function WatchlistRouletteModal({
                 No saved movies yet
               </p>
               <p className="text-xs text-clay-text-muted mb-5 max-w-xs mx-auto">
-                Tap "Love" on movies you want to watch later, then spin the roulette to break the tie!
+                Tap "Love" on movies you want to watch later, then spin the
+                roulette to break the tie!
               </p>
               <MetalButton variant="secondary" size="sm" onClick={onClose}>
                 Browse & Save Movies
@@ -149,7 +158,8 @@ export function WatchlistRouletteModal({
                           Can't decide what to pick from your list?
                         </p>
                         <p className="text-xs text-clay-text-muted mt-1">
-                          Let fate choose one winner from your {lovedMovies.length} loved movies.
+                          Let fate choose one winner from your{" "}
+                          {lovedMovies.length} loved movies.
                         </p>
                       </div>
                       <MetalButton
@@ -173,7 +183,9 @@ export function WatchlistRouletteModal({
                   <div className="flex gap-3 bg-clay-base/60 p-3 rounded-2xl border border-white/10">
                     {selectedMovie.poster_path ? (
                       <img
-                        src={getPosterUrl(selectedMovie.poster_path, "w185") || ""}
+                        src={
+                          getPosterUrl(selectedMovie.poster_path, "w185") || ""
+                        }
                         alt={selectedMovie.title}
                         className="w-16 h-24 object-cover rounded-xl border border-white/10 shrink-0"
                       />
@@ -191,7 +203,9 @@ export function WatchlistRouletteModal({
                       </h3>
                       <p className="text-xs text-clay-text-muted mt-0.5">
                         {(selectedMovie.release_date || "").slice(0, 4)}
-                        {selectedMovie.runtime ? ` • ${formatRuntime(selectedMovie.runtime)}` : ""}
+                        {selectedMovie.runtime
+                          ? ` • ${formatRuntime(selectedMovie.runtime)}`
+                          : ""}
                       </p>
                       {selectedMovie.vote_average > 0 && (
                         <span className="text-2xs text-amber-400 font-semibold mt-1">

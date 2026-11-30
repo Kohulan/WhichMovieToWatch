@@ -28,9 +28,9 @@ interface RelaxationOverrides {
 
 const MOOD_GENRES: Record<string, string> = {
   "mind-bending": "878,9648", // Sci-Fi + Mystery
-  "feel-good": "35,10751",    // Comedy + Family
-  "adrenaline": "28,53",      // Action + Thriller
-  "tear-jerker": "18,10749",  // Drama + Romance
+  "feel-good": "35,10751", // Comedy + Family
+  adrenaline: "28,53", // Action + Thriller
+  "tear-jerker": "18,10749", // Drama + Romance
 };
 
 // Progressive filter relaxation steps (5 steps per research doc):

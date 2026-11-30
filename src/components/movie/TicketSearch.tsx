@@ -3,7 +3,6 @@
 import { useState, useCallback } from "react";
 import { motion } from "motion/react";
 import { Ticket, Search, ExternalLink as ExternalLinkIcon } from "lucide-react";
-import { ExternalLink } from "@/components/shared/ExternalLink";
 import { sanitizeInput } from "@/lib/sanitize";
 
 interface TicketSearchProps {

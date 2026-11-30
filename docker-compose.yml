@@ -1,11 +1,14 @@
+# Self-hosted alternative to the GitHub Pages deploy.
+# API keys come from your shell or a .env file next to this file:
+#   VITE_TMDB_API_KEY=... VITE_OMDB_API_KEY=... docker compose up --build
 services:
   whichmovietowatch:
     build:
       context: .
-      dockerfile: Dockerfile
+      args:
+        VITE_TMDB_API_KEY: ${VITE_TMDB_API_KEY:-}
+        VITE_OMDB_API_KEY: ${VITE_OMDB_API_KEY:-}
     container_name: whichmovietowatch-app
     ports:
       - "8080:80"
     restart: unless-stopped
-    env_file:
-      - .env

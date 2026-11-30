@@ -2,7 +2,6 @@
 
 import { RefreshCw, Clock, AlertCircle } from "lucide-react";
 import { useTrending } from "@/hooks/useTrending";
-import { ClaySkeletonCard } from "@/components/ui";
 import { LoadingQuotes } from "@/components/animation/LoadingQuotes";
 import {
   StaggerContainer,

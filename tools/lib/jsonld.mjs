@@ -42,7 +42,7 @@ export function itemListJsonLd({ movies, pageUrl, origin }) {
   };
 }
 
-export function videoObjectJsonLd(movie, video, origin) {
+export function videoObjectJsonLd(movie, video, _origin) {
   return {
     "@context": "https://schema.org",
     "@type": "VideoObject",
@@ -67,7 +67,8 @@ export function movieJsonLd(movie, origin) {
     .map((c) => ({ "@type": "Person", name: c.name }));
 
   const trailer = movie.videos?.results?.find(
-    (v) => v.site === "YouTube" && (v.type === "Trailer" || v.type === "Teaser"),
+    (v) =>
+      v.site === "YouTube" && (v.type === "Trailer" || v.type === "Teaser"),
   );
 
   const ld = {

@@ -1,0 +1,38 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    target-branch: dev
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      # Move together so lightningcss and other shared deps stay deduped
+      build-tooling:
+        patterns:
+          - vite
+          - "@vitejs/*"
+          - vite-plugin-pwa
+          - tailwindcss
+          - "@tailwindcss/*"
+      lint-format:
+        patterns:
+          - eslint
+          - "@eslint/*"
+          - eslint-plugin-*
+          - typescript-eslint
+          - globals
+          - prettier
+
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: dev
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: ci

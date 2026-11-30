@@ -1,7 +1,16 @@
 import { useEffect, useId } from "react";
 import { NavLink, useLocation } from "react-router";
 import { motion, AnimatePresence } from "motion/react";
-import { TrendingUp, Film, Tv, X, Coffee, Github, Download, Upload } from "lucide-react";
+import {
+  TrendingUp,
+  Film,
+  Tv,
+  X,
+  Coffee,
+  Github,
+  Download,
+  Upload,
+} from "lucide-react";
 import { toast } from "sonner";
 import { useFocusTrap } from "@/hooks/useFocusTrap";
 import { useHaptics } from "@/hooks/useHaptics";
@@ -201,14 +210,18 @@ export function MoreSheet({
                         if (!file) return;
                         const reader = new FileReader();
                         reader.onload = (evt) => {
-                          const res = importProfileData(evt.target?.result as string);
+                          const res = importProfileData(
+                            evt.target?.result as string,
+                          );
                           if (res.success) {
                             triggerHaptics("success");
                             toast.success("Profile imported successfully!");
                             onClose();
                           } else {
                             triggerHaptics("warning");
-                            toast.error(res.error || "Failed to import profile");
+                            toast.error(
+                              res.error || "Failed to import profile",
+                            );
                           }
                         };
                         reader.readAsText(file);

@@ -24,7 +24,6 @@ import { TicketSearch } from "@/components/movie/TicketSearch";
 import { MovieActions } from "@/components/movie/MovieActions";
 import { OnboardingWizard } from "@/components/onboarding/OnboardingWizard";
 import { ClayCard } from "@/components/ui/ClayCard";
-import { ClaySkeletonCard } from "@/components/ui/ClaySkeletonCard";
 import { MetalButton } from "@/components/ui";
 import { LoadingQuotes } from "@/components/animation/LoadingQuotes";
 import { ScrollReveal } from "@/components/animation/ScrollReveal";
@@ -626,7 +625,9 @@ export function DiscoveryPage() {
       <CouplesDecideModal
         open={couplesOpen}
         onClose={() => setCouplesOpen(false)}
-        candidateMovies={currentMovie ? [currentMovie, ...similarMovies] : similarMovies}
+        candidateMovies={
+          currentMovie ? [currentMovie, ...similarMovies] : similarMovies
+        }
         onSelectMovie={(movie) => {
           setCurrentMovie(movie);
           if (isCanonicalMoviePath) {
