@@ -1,7 +1,7 @@
 {
   "name": "whichmovietowatch",
   "private": true,
-  "version": "2.4.1",
+  "version": "2.4.2",
   "description": "Progressive Web App for movie discovery and recommendations.",
   "license": "SEE LICENSE IN LICENSE",
   "homepage": "https://whichmovietowatch.online",

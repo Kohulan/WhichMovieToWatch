@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.4.2](https://github.com/Kohulan/WhichMovieToWatch/compare/v2.4.1...v2.4.2) (2026-11-30)
+
+
+### Bug Fixes
+
+* **release:** keep package, lockfile and citation versions in sync ([0e99c37](https://github.com/Kohulan/WhichMovieToWatch/commit/0e99c37a0c1bf54849d2a9e492111ff448770c23))
+
 ## [2.4.1](https://github.com/Kohulan/WhichMovieToWatch/compare/v2.4.0...v2.4.1) (2026-10-22)
 
 
