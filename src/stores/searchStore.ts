@@ -48,7 +48,7 @@ interface SearchState {
   resetAdvancedFilters: () => void;
 }
 
-export const useSearchStore = create<SearchState>()((set, get) => ({
+export const useSearchStore = create<SearchState>()((set) => ({
   query: "",
   results: [],
   totalResults: 0,

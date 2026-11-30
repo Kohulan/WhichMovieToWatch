@@ -43,7 +43,6 @@ if (
   !getSessionFlag("__wmtw_console_seen__")
 ) {
   setSessionFlag("__wmtw_console_seen__");
-  // eslint-disable-next-line no-console
   console.log(
     "%cWhich Movie To Watch%c\nReact 19, Vite, custom Clay+Metal design system.\nSource: github.com/Kohulan/WhichMovieToWatch",
     "font: 700 18px/1.2 'JetBrains Mono', monospace; color: oklch(0.7 0.22 38); padding: 4px 0;",

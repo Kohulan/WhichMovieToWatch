@@ -2,7 +2,16 @@
 
 import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { Heart, X, Sparkles, Users, RefreshCw, ArrowRight, Film, Frown } from "lucide-react";
+import {
+  Heart,
+  X,
+  Sparkles,
+  Users,
+  RefreshCw,
+  ArrowRight,
+  Film,
+  Frown,
+} from "lucide-react";
 import { fetchMovieDetails } from "@/services/tmdb/details";
 import { fetchPopular } from "@/services/tmdb/trending";
 import { getPosterUrl } from "@/services/tmdb/client";
@@ -31,42 +40,49 @@ export function CouplesDecideModal({
   const [currentIndex, setCurrentIndex] = useState(0);
   const [personAVotes, setPersonAVotes] = useState<Record<number, boolean>>({});
   const [personBVotes, setPersonBVotes] = useState<Record<number, boolean>>({});
-  const [matchedMovie, setMatchedMovie] = useState<TMDBMovie | TMDBMovieDetails | null>(null);
+  const [matchedMovie, setMatchedMovie] = useState<
+    TMDBMovie | TMDBMovieDetails | null
+  >(null);
   const [hasNoMatch, setHasNoMatch] = useState(false);
-  const [currentTurn, setCurrentTurn] = useState<"Person 1" | "Person 2">("Person 1");
+  const [currentTurn, setCurrentTurn] = useState<"Person 1" | "Person 2">(
+    "Person 1",
+  );
   const [isLoadingDeck, setIsLoadingDeck] = useState(false);
 
   // Initialize or load fresh deck
-  const loadFreshDeck = useCallback(async (initialCandidates: (TMDBMovie | TMDBMovieDetails)[]) => {
-    setIsLoadingDeck(true);
-    setHasNoMatch(false);
-    setMatchedMovie(null);
-    setPersonAVotes({});
-    setPersonBVotes({});
-    setCurrentTurn("Person 1");
-    setCurrentIndex(0);
+  const loadFreshDeck = useCallback(
+    async (initialCandidates: (TMDBMovie | TMDBMovieDetails)[]) => {
+      setIsLoadingDeck(true);
+      setHasNoMatch(false);
+      setMatchedMovie(null);
+      setPersonAVotes({});
+      setPersonBVotes({});
+      setCurrentTurn("Person 1");
+      setCurrentIndex(0);
 
-    try {
-      if (initialCandidates.length >= 10) {
-        setDeck(initialCandidates.slice(0, 10));
-      } else {
-        // Fetch popular movies to fill up a full 10-card deck
-        const res = await fetchPopular(Math.floor(Math.random() * 3) + 1);
-        const combined = [...initialCandidates];
-        for (const m of res.results || []) {
-          if (!combined.some((c) => c.id === m.id)) {
-            combined.push(m);
+      try {
+        if (initialCandidates.length >= 10) {
+          setDeck(initialCandidates.slice(0, 10));
+        } else {
+          // Fetch popular movies to fill up a full 10-card deck
+          const res = await fetchPopular(Math.floor(Math.random() * 3) + 1);
+          const combined = [...initialCandidates];
+          for (const m of res.results || []) {
+            if (!combined.some((c) => c.id === m.id)) {
+              combined.push(m);
+            }
+            if (combined.length >= 10) break;
           }
-          if (combined.length >= 10) break;
+          setDeck(combined);
         }
-        setDeck(combined);
+      } catch {
+        setDeck(initialCandidates.slice(0, 10));
+      } finally {
+        setIsLoadingDeck(false);
       }
-    } catch {
-      setDeck(initialCandidates.slice(0, 10));
-    } finally {
-      setIsLoadingDeck(false);
-    }
-  }, []);
+    },
+    [],
+  );
 
   // Reset and load deck whenever modal opens
   useEffect(() => {
@@ -116,7 +132,9 @@ export function CouplesDecideModal({
         setCurrentIndex((i) => i + 1);
       } else {
         // Person 2 finished all cards — evaluate mutual matches
-        const matches = deck.filter((m) => personAVotes[m.id] && newVotes[m.id]);
+        const matches = deck.filter(
+          (m) => personAVotes[m.id] && newVotes[m.id],
+        );
         if (matches.length > 0) {
           triggerHaptics("success");
           setMatchedMovie(matches[0]);
@@ -164,7 +182,8 @@ export function CouplesDecideModal({
                 </h2>
                 {!matchedMovie && !hasNoMatch && (
                   <p className="text-2xs text-accent font-medium">
-                    {currentTurn} Voting • Card {currentIndex + 1} of {deck.length}
+                    {currentTurn} Voting • Card {currentIndex + 1} of{" "}
+                    {deck.length}
                   </p>
                 )}
               </div>
@@ -182,7 +201,9 @@ export function CouplesDecideModal({
           {isLoadingDeck ? (
             <div className="text-center py-12 space-y-3">
               <RefreshCw className="w-8 h-8 text-accent animate-spin mx-auto" />
-              <p className="text-xs text-clay-text-muted">Dealing 10 fresh movies...</p>
+              <p className="text-xs text-clay-text-muted">
+                Dealing 10 fresh movies...
+              </p>
             </div>
           ) : matchedMovie ? (
             /* Matched Screen */
@@ -221,7 +242,9 @@ export function CouplesDecideModal({
                   </h4>
                   <p className="text-xs text-clay-text-muted mt-0.5">
                     {(matchedMovie.release_date || "").slice(0, 4)}
-                    {matchedMovie.runtime ? ` • ${formatRuntime(matchedMovie.runtime)}` : ""}
+                    {matchedMovie.runtime
+                      ? ` • ${formatRuntime(matchedMovie.runtime)}`
+                      : ""}
                   </p>
                   <p className="text-2xs text-clay-text-muted/80 line-clamp-2 mt-1">
                     {matchedMovie.overview}
@@ -261,7 +284,8 @@ export function CouplesDecideModal({
                   No Mutual Match 🍿
                 </h3>
                 <p className="text-xs text-clay-text-muted mt-1 max-w-xs mx-auto">
-                  Neither of you agreed on any of the 10 movies. Let's deal a fresh batch and try again!
+                  Neither of you agreed on any of the 10 movies. Let's deal a
+                  fresh batch and try again!
                 </p>
               </div>
 
@@ -306,7 +330,9 @@ export function CouplesDecideModal({
                   </h3>
                   <p className="text-xs text-white/80 mt-0.5">
                     {(activeMovie.release_date || "").slice(0, 4)}
-                    {activeMovie.vote_average > 0 ? ` • ★ ${activeMovie.vote_average.toFixed(1)}` : ""}
+                    {activeMovie.vote_average > 0
+                      ? ` • ★ ${activeMovie.vote_average.toFixed(1)}`
+                      : ""}
                   </p>
                 </div>
               </div>

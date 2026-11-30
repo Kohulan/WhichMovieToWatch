@@ -37,7 +37,6 @@ export function BrowseMovieGrid({
   isLoading,
   hasMore,
   onLoadMore,
-  totalResults,
   providerName,
   onClearFilters,
 }: BrowseMovieGridProps) {
@@ -149,7 +148,9 @@ export function BrowseMovieGrid({
                       markLoved(movie.id);
                       triggerHaptics("success");
                     }}
-                    aria-label={isLoved ? "Saved to favorites" : "Save to favorites"}
+                    aria-label={
+                      isLoved ? "Saved to favorites" : "Save to favorites"
+                    }
                     className={`
                       absolute top-2 left-2 z-10
                       w-7 h-7 rounded-full flex items-center justify-center
