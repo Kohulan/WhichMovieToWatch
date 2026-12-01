@@ -247,7 +247,7 @@ Contributions are welcome! Please follow these steps:
 2. Create a feature branch from `dev` (`git checkout -b feature/amazing-feature dev`)
 3. Commit with [Conventional Commits](https://www.conventionalcommits.org/) (`git commit -m 'feat: add amazing feature'`); release notes are generated from them
 4. Run the [quality checks](#quality-checks)
-5. Push the branch and open a Pull Request against `dev`
+5. Push the branch and open a Pull Request against `dev`, with a Conventional Commit title (`fix: …`, `feat: …`). Pull requests into `dev` are squash-merged, so the PR title becomes the commit, and the release-notes entry
 
 To report a security problem, see [SECURITY.md](SECURITY.md).
 
