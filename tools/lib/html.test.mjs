@@ -59,6 +59,22 @@ test("injectRoot fills the root div and adds the static stylesheet", () => {
   assert.ok(out.includes("<script"), "app script must survive");
 });
 
+test("injectRoot hides the static content unless scripting is off", () => {
+  const out = injectRoot(TEMPLATE, '<div class="seo-static"><h1>Hi</h1></div>');
+  const head = out.slice(0, out.indexOf("</head>"));
+  const css = head.match(/<style id="seo-static">([\s\S]*?)<\/style>/)?.[1];
+  // JS browsers: the static block must not paint before React replaces it.
+  assert.match(css ?? "", /#root \.seo-static\{display:none[;}]/);
+  // No-JS browsers: a <noscript> style in the head shows it again, after the
+  // hiding rule so it wins the cascade.
+  const noscript = head.indexOf(
+    "<noscript><style>#root .seo-static{display:block}</style></noscript>",
+  );
+  assert.ok(noscript > head.indexOf('<style id="seo-static">'));
+  // Crawlers still get the static HTML in the document.
+  assert.ok(out.includes('<div class="seo-static"><h1>Hi</h1></div>'));
+});
+
 test("applyHead does not $-interpret dynamic content in String.replace", () => {
   const out = applyHead(TEMPLATE, {
     title: "The $100,000 Pyramid",

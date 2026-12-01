@@ -1,6 +1,7 @@
 // Static crawler-visible body HTML for prerendered pages. React's
 // createRoot().render() replaces this content on mount — it exists for
-// crawlers, social scrapers, and as an instant first paint.
+// crawlers, social scrapers, and no-JS visitors. It is NOT a first paint:
+// injectRoot() (html.mjs) hides it in JS browsers so it never flashes.
 
 import { escapeHtml } from "./html.mjs";
 import { movieSlug } from "./slug.mjs";

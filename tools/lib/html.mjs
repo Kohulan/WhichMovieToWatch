@@ -68,8 +68,14 @@ export function applyHead(
   return out.replace("</head>", () => `${extra}\n</head>`);
 }
 
+// The static block is for crawlers and no-JS visitors only. Browsers that run
+// JS must not paint it: it would flash as a wall of text until React mounts
+// and replaces #root (then the splash or the app appears). So it is hidden by
+// default, and NOSCRIPT_CSS shows it again when scripting is off. Crawlers
+// read the HTML, not the CSS, so they still get the full content.
+// display:none (not visibility) also stops the lazy poster <img>s loading.
 const STATIC_CSS = `
-#root .seo-static{max-width:72rem;margin:0 auto;padding:4rem 1rem 6rem;font-family:system-ui,sans-serif;color:oklch(0.95 0.01 60);line-height:1.6}
+#root .seo-static{display:none;max-width:72rem;margin:0 auto;padding:4rem 1rem 6rem;font-family:system-ui,sans-serif;color:oklch(0.95 0.01 60);line-height:1.6}
 .seo-static a{color:oklch(0.7 0.22 38);text-decoration:none}
 .seo-static h1{font-size:1.6rem;margin:1rem 0}
 .seo-static p.intro{max-width:48rem;color:oklch(0.72 0.015 60)}
@@ -81,11 +87,17 @@ const STATIC_CSS = `
 body{background:oklch(0.13 0.005 60)}
 `;
 
+// Must come after the seo-static <style> so it wins the cascade. A <style>
+// inside <noscript> applies only when scripting is off. Not a script, so the
+// CSP meta tag (which sits before </head>) does not block it.
+const NOSCRIPT_CSS = "#root .seo-static{display:block}";
+
 export function injectRoot(html, bodyHtml) {
   return html
     .replace(
       "</head>",
-      () => `<style id="seo-static">${STATIC_CSS}</style>\n</head>`,
+      () =>
+        `<style id="seo-static">${STATIC_CSS}</style>\n<noscript><style>${NOSCRIPT_CSS}</style></noscript>\n</head>`,
     )
     .replace('<div id="root"></div>', () => `<div id="root">${bodyHtml}</div>`);
 }
