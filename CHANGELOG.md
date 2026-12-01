@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.4.3](https://github.com/Kohulan/WhichMovieToWatch/compare/v2.4.2...v2.4.3) (2026-12-01)
+
+
+### Bug Fixes
+
+* **deps:** update react-router to 7.18.7 (GHSA-mjj8-rxh9-q8f5) ([ff4eed2](https://github.com/Kohulan/WhichMovieToWatch/commit/ff4eed2cb0fc1aedaa76b7103417982dd4915f96))
+* **prerender:** hide the static SEO text until React mounts ([b0ddcf1](https://github.com/Kohulan/WhichMovieToWatch/commit/b0ddcf1b12913fe1673e6f74e186f4fbb593057c))
+
 ## [2.4.2](https://github.com/Kohulan/WhichMovieToWatch/compare/v2.4.1...v2.4.2) (2026-11-30)
 
 
