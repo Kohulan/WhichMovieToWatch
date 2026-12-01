@@ -52,6 +52,13 @@ API keys: create `.env.local` with `VITE_TMDB_API_KEY=…` and `VITE_OMDB_API_KE
 
 Releases: `.github/workflows/create-release.yml` runs release-please in manifest mode (`release-please-config.json` + `.release-please-manifest.json`, release-type `node`). It bumps package.json, package-lock.json and CITATION.cff (via the `x-release-please-*` markers). Never add `release-type` to the workflow inputs — it makes the action ignore the config file. Keep `include-component-in-tag: false` so tags stay `vX.Y.Z`.
 
+Merging (keeps each change to one release-notes entry): release-please reads every commit on `main`, including the PR title GitHub copies into the body of a merge commit. A change merged feature → `dev` → `main` with merge commits shows up 3 times.
+
+- PRs into `dev` (features, fixes, Dependabot): **Squash and merge** (`gh pr merge <n> --squash`). The repo squashes to the PR title only (`squash_merge_commit_title=PR_TITLE`, message `BLANK`), so the PR title must be a Conventional Commit. Mark a breaking change with `!` in the title (`feat!: …`); a `BREAKING CHANGE:` footer in a commit body is dropped by the squash.
+- `dev` → `main`: **Create a merge commit** (`gh pr merge <n> --merge`), never squash, with a plain title that is NOT a Conventional Commit: `Ship dev to main`.
+- After a release PR merges, sync `main` → `dev` with a merge commit and the plain title `Sync main into dev`.
+- GitHub rejects a blank merge-commit body with the `MERGE_MESSAGE` title, so the plain titles above are the only guard for merge commits.
+
 Dependabot (`.github/dependabot.yml`) targets `dev`; vite + tailwind move in one group so lightningcss stays deduped.
 
 `package.json` `overrides` pins workbox-build's `glob` to 14.0.6 (with minimatch 11.0.9) to clear GHSA-g3hv-75wg-m249 in build-time tooling. Remove it once workbox-build depends on glob >= 14 itself. After any change there, diff the `sw.js` precache list (URLs + revisions) against a build without it.
