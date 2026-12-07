@@ -29,7 +29,7 @@
     "@splinetool/react-spline": "^4.2.0",
     "@splinetool/runtime": "^1.12.58",
     "detect-gpu": "^5.0.70",
-    "idb": "^8.0.3",
+    "idb": "^8.0.4",
     "lucide-react": "^1.78.0",
     "motion": "^11.0.0",
     "react": "^19.0.0",
