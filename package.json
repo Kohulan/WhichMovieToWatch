@@ -27,7 +27,7 @@
   "dependencies": {
     "@fontsource-variable/jetbrains-mono": "^5.3.0",
     "@splinetool/react-spline": "^4.2.0",
-    "@splinetool/runtime": "^1.12.58",
+    "@splinetool/runtime": "^2.0.230",
     "detect-gpu": "^5.0.70",
     "idb": "^8.0.4",
     "lucide-react": "^1.78.0",
